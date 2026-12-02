@@ -4,8 +4,6 @@ import java.util.Comparator;
 import java.util.List;
 
 public class ColourPathDistance {
-    // array of map order, where deltai is the distance travelled, do a wrap around, helper function
-
     List<Character> distances = Arrays.asList('r', 'o', 'y', 'g', 'b', 'v');
 
     private int distanceBetweenColours(char start, char end) {
@@ -73,5 +71,4 @@ public class ColourPathDistance {
 
         return furthestChar;
     }
-
 }
