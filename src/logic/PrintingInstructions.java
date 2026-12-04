@@ -13,7 +13,7 @@ public class PrintingInstructions {
         return total;
     }
 
-    private int getMinimumRequiredInstructions(String barcode) {
+    public int getMinimumRequiredInstructions(String barcode) {
         for (int i=1; i<barcode.length(); i++) {
             boolean result = isBarcodePossibleWithInstructionNumber(barcode, i);
             if (result) {

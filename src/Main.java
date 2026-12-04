@@ -5,13 +5,24 @@ import logic.PrintingInstructions;
 void main() throws FileNotFoundException {
     try {
         var solution = new PrintingInstructions();
-        var result = solution.getSumOfMinimumRequiredInstructions(getBarcodesFromFile("inputs/aoc_d4.txt"));
+        var result = solution.getMinimumRequiredInstructions(getGiantBarcodeFromFile("inputs/aoc_d4.txt"));
         System.out.println("Today's solution: " + result);
     }
     catch (IOException e) {
         System.out.println("Tough day, you made up that file :(");
     }
 
+}
+
+public String getGiantBarcodeFromFile(String filename) throws IOException {
+    String giantBarcode = "";
+    Scanner scanner = new Scanner(new File(filename));
+    while (scanner.hasNextLine()) {
+        String barcode = String.valueOf(scanner.nextLine());
+        giantBarcode = giantBarcode.concat(barcode);
+    }
+
+    return giantBarcode;
 }
 
 public ArrayList<String> getBarcodesFromFile(String filename) throws IOException {
