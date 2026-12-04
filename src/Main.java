@@ -1,20 +1,28 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() throws FileNotFoundException {
-    ArrayList<Character> chars = new ArrayList<>();
+import logic.Afforestation;
+import logic.ColourPathDistance;
+import logic.PrintingInstructions;
 
+void main() throws FileNotFoundException {
     try {
-        chars = getCharsFromFile("inputs/aoc_d2.txt");
-        System.out.println("Good news, found the file :)");
+        var solution = new PrintingInstructions();
+        var result = solution.getSumOfMinimumRequiredInstructions(getBarcodesFromFile("inputs/aoc_d4.txt"));
+        System.out.println("Today's solution: " + result);
     }
     catch (IOException e) {
-        System.out.println("Tough titties, you made up that file :(");
+        System.out.println("Tough day, you made up that file :(");
     }
 
+}
 
-    ColourPathDistance solution = new ColourPathDistance();
-    var result = solution.calculateMaximumDistance(chars);
-    System.out.println("Today's solution: " + result);
+public ArrayList<String> getBarcodesFromFile(String filename) throws IOException {
+    ArrayList<String> barcodes = new ArrayList<String>();
+    Scanner scanner = new Scanner(new File(filename));
+    while (scanner.hasNextLine()) {
+        String barcode = String.valueOf(scanner.nextLine());
+        barcodes.add(barcode);
+    }
+
+    return barcodes;
 }
 
 public List<Integer> getNumbersListFromFile(String fileName) throws FileNotFoundException {
@@ -31,4 +39,19 @@ public List<Integer> getNumbersListFromFile(String fileName) throws FileNotFound
 public ArrayList<Character> getCharsFromFile(String filename) throws IOException {
     String content = Files.readString(Path.of(filename));
     return new ArrayList<>(content.chars().mapToObj(c -> (char) c).toList());
+}
+
+public ArrayList<ArrayList<Integer>> getTreesFromFile(String fileName) throws FileNotFoundException {
+    ArrayList<ArrayList<Integer>> numbers = new ArrayList<>();
+    Scanner scanner = new Scanner(new File(fileName));
+    while (scanner.hasNextLine()) {
+        char[] trees = scanner.nextLine().toCharArray();
+        ArrayList<Integer> treeBinary = new ArrayList<>();
+        for (char c : trees) {
+            treeBinary.add(c == '#' ? 1 : 0);
+        }
+        numbers.add(treeBinary);
+    }
+
+    return numbers;
 }

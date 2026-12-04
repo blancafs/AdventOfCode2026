@@ -1,8 +1,8 @@
-import java.util.Comparator;
+package logic;
+
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Collectors;
 
 public class MostCommonIDs {
     public int getMultipliedMostCommonIds(List<Integer> list) {
