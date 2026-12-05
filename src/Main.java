@@ -1,17 +1,25 @@
-import logic.Afforestation;
-import logic.ColourPathDistance;
-import logic.PrintingInstructions;
+import logic.FancyMicrowave;
 
 void main() throws FileNotFoundException {
     try {
-        var solution = new PrintingInstructions();
-        var result = solution.getMinimumRequiredInstructions(getGiantBarcodeFromFile("inputs/aoc_d4.txt"));
+        var solution = new FancyMicrowave();
+        var result = solution.getSumOfMaxThreeDigitButtonCombinationResults(getSpaceSeparatedStringsFromFile("inputs/aoc_d5.txt"));
         System.out.println("Today's solution: " + result);
     }
     catch (IOException e) {
         System.out.println("Tough day, you made up that file :(");
     }
 
+}
+
+public ArrayList<String> getSpaceSeparatedStringsFromFile(String filename) throws IOException {
+    ArrayList<String> instructions = new ArrayList<String>();
+    Scanner scanner = new Scanner(new File(filename));
+    while (scanner.hasNext()) {
+        instructions.add(String.valueOf(scanner.next()));
+    }
+
+    return instructions;
 }
 
 public String getGiantBarcodeFromFile(String filename) throws IOException {
@@ -25,7 +33,7 @@ public String getGiantBarcodeFromFile(String filename) throws IOException {
     return giantBarcode;
 }
 
-public ArrayList<String> getBarcodesFromFile(String filename) throws IOException {
+public ArrayList<String> getNewLineSeparatedStringsFromFile(String filename) throws IOException {
     ArrayList<String> barcodes = new ArrayList<String>();
     Scanner scanner = new Scanner(new File(filename));
     while (scanner.hasNextLine()) {
