@@ -3,7 +3,7 @@ import logic.FancyMicrowave;
 void main() throws FileNotFoundException {
     try {
         var solution = new FancyMicrowave();
-        var result = solution.getSumOfMaxThreeDigitButtonCombinationResults(getSpaceSeparatedStringsFromFile("inputs/aoc_d5.txt"));
+        var result = solution.getSumOfMaxFOURANDNOTTHREEDigitButtonCombinationResults(getSpaceSeparatedStringsFromFile("inputs/aoc_d5.txt"));
         System.out.println("Today's solution: " + result);
     }
     catch (IOException e) {

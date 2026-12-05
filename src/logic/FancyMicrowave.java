@@ -5,7 +5,7 @@ import java.util.*;
 
 public class FancyMicrowave {
 
-    public int getSumOfMaxThreeDigitButtonCombinationResults(ArrayList<String> instructions) {
+    public int getSumOfMaxFOURANDNOTTHREEDigitButtonCombinationResults(ArrayList<String> instructions) {
         Set<Integer> reachable = new HashSet<>();
         reachable.add(0);
 
